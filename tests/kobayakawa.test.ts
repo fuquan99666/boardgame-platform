@@ -326,7 +326,7 @@ test('无人参战时最后一名玩家必须参战，且单人参战不亮牌',
   act(game, second, { type: 'fold' });
   const lastViewBefore = lastView(messages, last);
   assert.equal(lastViewBefore.options.bet.canFold, false);
-  assert.deepEqual(lastViewBefore.options.bet.amounts, [1, 2, 3]);
+  assert.deepEqual(lastViewBefore.options.bet.amounts, [1]);
 
   act(game, last, { type: 'fold' });
   const error = lastError(messages);
