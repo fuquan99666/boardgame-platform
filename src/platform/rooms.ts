@@ -150,6 +150,12 @@ export class RoomService {
     this.waitTimer.unref();
   }
 
+  close(): void {
+    clearInterval(this.waitTimer);
+    for (const timer of this.startTimers.values()) clearTimeout(timer);
+    this.startTimers.clear();
+  }
+
   listGames(): GameMetadata[] {
     return this.catalog.list();
   }

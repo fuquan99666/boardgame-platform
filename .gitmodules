@@ -25,3 +25,6 @@
 [submodule "src/games/exploding-kittens-kwdbd"]
 	path = src/games/exploding-kittens-kwdbd
 	url = https://github.com/Code-Wasp-942/exploding-kittens-kwdbd.git
+[submodule "src/games/da-vinci-code"]
+	path = src/games/da-vinci-code
+	url = https://github.com/fuquan99666/Da-Vinci-Code.git

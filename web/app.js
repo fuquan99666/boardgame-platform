@@ -299,20 +299,23 @@ function renderLobby() {
     );
     item.appendChild(main);
     const inRoom = room.players.some((player) => player.userId === state.user.id);
-    const canWatch = room.status === 'starting' || room.status === 'playing';
+    const canJoin = room.status === 'waiting' && room.players.length < room.maxPlayers;
     const actions = el('div', 'row-actions');
     if (inRoom) {
       const enter = button('进入', 'fa-door-open', 'secondary');
       enter.addEventListener('click', () => void openRoom(room.id, false));
       actions.appendChild(enter);
-    } else if (canWatch) {
-      const watch = button('观战', 'fa-eye', 'secondary');
-      watch.addEventListener('click', () => void watchRoom(room.id));
-      actions.appendChild(watch);
     } else {
-      const join = button('加入', room.hasPassword ? 'fa-lock' : 'fa-right-to-bracket');
-      join.addEventListener('click', () => requestJoin(room));
-      actions.appendChild(join);
+      if (canJoin) {
+        const join = button('加入', room.hasPassword ? 'fa-lock' : 'fa-right-to-bracket');
+        join.addEventListener('click', () => requestJoin(room));
+        actions.appendChild(join);
+      }
+      if (!room.hasPassword || room.status !== 'waiting') {
+        const watch = button('观战', 'fa-eye', 'secondary');
+        watch.addEventListener('click', () => void watchRoom(room.id));
+        actions.appendChild(watch);
+      }
     }
     item.appendChild(actions);
     roomList.appendChild(item);
@@ -328,6 +331,7 @@ const RULES = {
   'einstein': { page: '/rules/einstein.html', title: '爱因斯坦棋 · 规则' },
   'red-gate': { page: '/rules/red-gate.html', title: '红色的门和杀人鬼的钥匙 · 规则' },
   'exploding-kittens': { page: '/rules/exploding-kittens.html', title: '炸弹猫 · 规则' },
+  'da-vinci-code': { page: '/rules/da-vinci-code.html', title: '达芬奇密码 · 规则' },
   'gomoku': { page: '/rules/gomoku.html', title: '五子棋（无禁手）· 规则' },
   'gomoku-seki': { page: '/rules/gomoku-seki.html', title: '五子棋（无禁手，座子）· 规则' },
   'gomoku-forbidden': { page: '/rules/gomoku-forbidden.html', title: '五子棋（仅禁手）· 规则' },

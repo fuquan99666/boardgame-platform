@@ -8,6 +8,7 @@ import { AMAZONS_GAME } from '../games/amazons/metadata.js';
 import { EINSTEIN_GAME } from '../games/einstein/metadata.js';
 import { RED_GATE_GAME } from '../games/red-gate/metadata.js';
 import { EXPLODING_KITTENS_GAME } from '../games/exploding-kittens-kwdbd/metadata.js';
+import { DA_VINCI_CODE_GAME } from '../games/da-vinci-code/metadata.js';
 import { GOMOKU_FORBIDDEN_GAME, GOMOKU_GAME, GOMOKU_RIF_GAME, GOMOKU_SEKI_GAME } from '../games/gomoku/metadata.js';
 import type { GameId, GameMetadata } from '../protocol/protocol.js';
 
@@ -42,6 +43,13 @@ export const GAME_CATALOG: GameCatalogEntry[] = [
     worker: {
       src: path.resolve(root, 'src/games/exploding-kittens-kwdbd/worker.ts'),
       dist: path.resolve(root, 'dist/games/exploding-kittens-kwdbd/worker.js'),
+    },
+  },
+  {
+    metadata: DA_VINCI_CODE_GAME,
+    worker: {
+      src: path.resolve(root, 'src/games/da-vinci-code/worker.ts'),
+      dist: path.resolve(root, 'dist/games/da-vinci-code/worker.js'),
     },
   },
   {

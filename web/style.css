@@ -2871,3 +2871,359 @@ button.rg-door.clickable:hover {
 .rg-result strong {
   font-size: 0.95rem;
 }
+
+/* ── Da Vinci Code ─────────────────────────────────────────────────────── */
+
+.dvc-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+}
+
+.dvc-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.dvc-status {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.dvc-turn {
+  color: var(--accent);
+}
+
+.dvc-pool {
+  margin-left: auto;
+}
+
+.dvc-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.dvc-players {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dvc-player {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--base);
+}
+
+.dvc-player.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.dvc-player.me {
+  background: color-mix(in srgb, var(--accent-2) 7%, var(--base));
+}
+
+.dvc-player.eliminated {
+  opacity: 0.62;
+}
+
+.dvc-player-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+
+.dvc-name {
+  font-weight: 700;
+}
+
+.dvc-badge {
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.dvc-badge.active {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.dvc-badge.out {
+  color: var(--bg);
+  background: var(--red);
+}
+
+.dvc-badge.warn {
+  color: var(--bg);
+  background: var(--peach);
+}
+
+.dvc-hidden {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.dvc-tiles {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.dvc-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 3.1rem;
+  height: 4.2rem;
+  padding: 0.2rem;
+  border-radius: 8px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  user-select: none;
+}
+
+.dvc-tile .dvc-face {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.dvc-tile .dvc-pos {
+  position: absolute;
+  bottom: 0.18rem;
+  right: 0.3rem;
+  color: var(--muted);
+  font-size: 0.6rem;
+}
+
+.dvc-tile.black {
+  background: #11111b;
+  border-color: #0b0b12;
+  color: #f5f5f5;
+}
+
+.dvc-tile.white {
+  background: #e8e6e3;
+  border-color: #b9b6b1;
+  color: #11111b;
+}
+
+.dvc-tile.back {
+  background: repeating-linear-gradient(135deg, #2a2a3c 0 6px, #24243a 6px 12px);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.dvc-tile.back .back-mark {
+  font-size: 1.5rem;
+  color: var(--muted);
+}
+
+.dvc-tile.revealed {
+  opacity: 0.88;
+  border-style: dashed;
+  border-color: #9399b2;
+}
+
+.dvc-tile.revealed .dvc-revealed-tag {
+  position: absolute;
+  top: -0.45rem;
+  right: -0.3rem;
+  padding: 0 0.25rem;
+  border-radius: 6px;
+  background: #9399b2;
+  color: #11111b;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.dvc-tile.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.dvc-tile.drawn::after {
+  content: '新';
+  position: absolute;
+  top: -0.45rem;
+  left: -0.3rem;
+  padding: 0 0.25rem;
+  border-radius: 6px;
+  background: var(--peach);
+  color: var(--bg);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+button.dvc-tile {
+  cursor: pointer;
+}
+
+button.dvc-tile:hover {
+  border-color: var(--accent-2);
+}
+
+.dvc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+  background: var(--mantle);
+}
+
+.dvc-controls p {
+  margin: 0;
+}
+
+.dvc-target {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.dvc-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.dvc-colors {
+  display: flex;
+  gap: 0.3rem;
+}
+
+button.dvc-color {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+  border: 2px solid var(--line);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button.dvc-color.black {
+  background: #11111b;
+  color: #f5f5f5;
+}
+
+button.dvc-color.white {
+  background: #e8e6e3;
+  color: #11111b;
+}
+
+button.dvc-color.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.dvc-select {
+  padding: 0.35rem 0.5rem;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+button.dvc-button {
+  padding: 0.4rem 0.7rem;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.dvc-button:hover {
+  border-color: var(--accent-2);
+}
+
+button.dvc-button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.dvc-last {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.dvc-last.correct {
+  color: var(--green);
+}
+
+.dvc-last.wrong {
+  color: var(--red);
+}
+
+.dvc-result {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--green);
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 8%, transparent);
+}
+
+.dvc-log h3 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 0.85rem;
+}
+
+.dvc-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-height: 14rem;
+  overflow-y: auto;
+  font-size: 0.75rem;
+}
+
+.dvc-log-line {
+  color: var(--text);
+}
+
+.dvc-log-line.guess {
+  color: var(--accent-2);
+}
+
+.dvc-log-line.reveal {
+  color: var(--peach);
+}
+
+.dvc-log-line.system {
+  color: var(--muted);
+  font-style: italic;
+}
