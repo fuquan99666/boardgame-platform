@@ -49,7 +49,7 @@ function baseView() {
         userId: 'u1',
         name: '玩家1',
         seat: 0,
-        chips: 6,
+        chips: 11,
         bet: 0,
         state: 'pending',
         hand: 5,
@@ -59,7 +59,7 @@ function baseView() {
         userId: 'u2',
         name: '玩家2',
         seat: 1,
-        chips: 6,
+        chips: 11,
         bet: 0,
         state: 'pending',
         hasPredicted: false,
@@ -68,7 +68,7 @@ function baseView() {
         userId: 'u3',
         name: '玩家3',
         seat: 2,
-        chips: 6,
+        chips: 11,
         bet: 0,
         state: 'pending',
         hasPredicted: false,
@@ -148,6 +148,23 @@ test('玩家视图隐藏对手手牌', () => {
   assert.ok(values.includes('?'));
   assert.equal(texts(nodes, 'kb-card-mark').filter((text) => text === '小早川').length, 1);
   assert.ok(texts(nodes, 'kb-hint')[0]?.includes('轮到你抽牌'));
+});
+
+test('开局视图立即在“你的手牌”中显示自己的牌与筹码', () => {
+  const nodes = renderView(baseView());
+  const hero = nodes.find((node) => hasClass(node, 'kb-hero'));
+  assert.ok(hero);
+  const myCard = collect(hero).find((node) => hasClass(node, 'kb-mycard'));
+  assert.ok(myCard);
+  assert.ok(
+    collect(myCard).some(
+      (node) => hasClass(node, 'kb-card-value') && node.textContent === '5',
+    ),
+  );
+  assert.ok(
+    collect(hero).some((node) => hasClass(node, 'kb-mycard-label') && node.textContent === '你的手牌'),
+  );
+  assert.ok(collect(hero).some((node) => node.textContent === '11'));
 });
 
 test('抽牌阶段提供抽牌和更换小早川按钮', () => {

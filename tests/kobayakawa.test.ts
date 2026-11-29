@@ -141,12 +141,12 @@ function orderFromStart(view: KbView): string[] {
   return [...ids.slice(index), ...ids.slice(0, index)];
 }
 
-test('3 人开局：12 张牌、每人 6 枚、自己手牌可见而对手不可见', () => {
+test('3 人开局：12 张牌、每人 11 枚、自己手牌可见而对手不可见', () => {
   const { game, messages, seats } = setup(3, 1);
   const waiting = lastView(messages, seats[0]!.userId);
   assert.equal(waiting.status, 'waiting');
   assert.equal(waiting.round, 0);
-  assert.equal(waiting.players[0]!.chips, 5);
+  assert.equal(waiting.players[0]!.chips, 10);
   assert.equal(waiting.players[0]!.hand, undefined);
 
   readyAll(game, seats);
@@ -155,7 +155,7 @@ test('3 人开局：12 张牌、每人 6 枚、自己手牌可见而对手不可
   assert.equal(view.phase, 'draw');
   assert.equal(view.round, 1);
   assert.equal(view.deckCount, 8);
-  for (const player of view.players) assert.equal(player.chips, 6);
+  for (const player of view.players) assert.equal(player.chips, 11);
   assert.equal(typeof ownHand(view, seats[0]!.userId), 'number');
   assert.equal(view.players[1]!.hand, undefined);
   assert.ok(view.startPlayerId);
@@ -182,7 +182,7 @@ test('8 人开局使用 27 张牌，牌堆剩 18 张', () => {
   assert.equal(view.deckCount, 18);
   assert.equal(view.players.length, 8);
   assert.equal(new Set(view.players.map((player) => player.hand)).size, 8);
-  for (const player of view.players) assert.equal(player.chips, 6);
+  for (const player of view.players) assert.equal(player.chips, 11);
 });
 
 test('抽牌后自己能看到新牌，保留新牌时旧手牌公开弃掉', () => {
@@ -306,11 +306,11 @@ test('下注、强制参战与退出者预测：预测在摊牌前保持隐藏',
 
   const chips = new Map(spectator.players.map((player) => [player.userId, player.chips]));
   for (const entry of spectator.lastRound!.players) {
-    const expected = winner === entry.userId ? 6 - entry.bet + 2 : 6 - entry.bet;
+    const expected = winner === entry.userId ? 11 - entry.bet + 2 : 11 - entry.bet;
     assert.equal(chips.get(entry.userId), expected + 1);
   }
-  const thirdChips = 6 - 2 + (thirdPrediction.correct ? 4 : 0);
-  const fourthChips = 6 - 1 + (fourthPrediction.correct ? 2 : 0);
+  const thirdChips = 11 - 2 + (thirdPrediction.correct ? 4 : 0);
+  const fourthChips = 11 - 1 + (fourthPrediction.correct ? 2 : 0);
   assert.equal(chips.get(third), thirdChips + 1);
   assert.equal(chips.get(fourth), fourthChips + 1);
 });
@@ -339,7 +339,7 @@ test('无人参战时最后一名玩家必须参战，且单人参战不亮牌',
   assert.equal(spectator.lastRound?.pot, 1);
   assert.equal(spectator.lastRound?.players.length, 0);
   assert.equal(spectator.players.find((player) => player.userId === last)?.hand !== undefined, true);
-  for (const player of spectator.players) assert.equal(player.chips, 7);
+  for (const player of spectator.players) assert.equal(player.chips, 12);
 });
 
 test('退出者已投入的筹码留在底池中', () => {
