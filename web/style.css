@@ -3227,3 +3227,424 @@ button.dvc-button.primary {
   color: var(--muted);
   font-style: italic;
 }
+
+/* ── Kobayakawa ────────────────────────────────────────────────────────── */
+
+.kb-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+}
+
+.kb-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.kb-status {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.kb-phase {
+  color: var(--accent);
+}
+
+.kb-deck {
+  margin-left: auto;
+}
+
+.kb-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.kb-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.kb-koba {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--peach) 35%, var(--line));
+  border-radius: 10px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--peach) 9%, var(--base)), var(--base));
+}
+
+.kb-koba-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.kb-koba-label {
+  font-weight: 800;
+  color: var(--peach);
+  letter-spacing: 0.04em;
+}
+
+.kb-koba .kb-card {
+  margin-left: 0.2rem;
+}
+
+.kb-stats {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+.kb-players {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.55rem;
+}
+
+.kb-player {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--base);
+}
+
+.kb-player.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.kb-player.me {
+  background: color-mix(in srgb, var(--accent-2) 7%, var(--base));
+}
+
+.kb-player.folded {
+  opacity: 0.68;
+}
+
+.kb-player-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+
+.kb-name {
+  font-weight: 700;
+}
+
+.kb-badge {
+  padding: 0.08rem 0.38rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.kb-badge.turn {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.kb-badge.active {
+  color: var(--bg);
+  background: var(--green);
+}
+
+.kb-badge.out {
+  color: var(--bg);
+  background: var(--red);
+}
+
+.kb-badge.predict {
+  color: var(--bg);
+  background: var(--peach);
+}
+
+.kb-player-body {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.kb-hand {
+  flex: 0 0 auto;
+}
+
+.kb-player-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.kb-chips {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.kb-card {
+  width: 3.2rem;
+  height: 4.4rem;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--surface), var(--mantle));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  flex: 0 0 auto;
+}
+
+.kb-card-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+
+.kb-card-mark {
+  font-size: 0.54rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.kb-card.koba-card {
+  border-color: color-mix(in srgb, var(--peach) 55%, var(--line));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--peach) 18%, var(--surface)), var(--mantle));
+}
+
+.kb-card.koba-card .kb-card-value {
+  color: var(--peach);
+}
+
+.kb-card.folded {
+  filter: grayscale(0.55);
+  opacity: 0.7;
+}
+
+.kb-discards {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+}
+
+.kb-discards-label {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.kb-discard {
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.kb-discard.old-koba {
+  background: color-mix(in srgb, var(--peach) 18%, var(--surface));
+  color: var(--peach);
+}
+
+.kb-controls {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--mantle);
+}
+
+.kb-controls h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.kb-controls p {
+  margin: 0 0 0.5rem;
+}
+
+.kb-warning {
+  color: var(--peach);
+  font-size: 0.78rem;
+}
+
+.kb-button-row {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: 0.45rem;
+}
+
+.kb-button {
+  padding: 0.35rem 0.7rem;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kb-button:hover {
+  border-color: var(--accent);
+}
+
+.kb-button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.kb-button.danger {
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 45%, var(--line));
+}
+
+.kb-draw-choice {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.kb-draw-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.kb-draw-card.drawn .kb-card {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-2) 45%, transparent);
+}
+
+.kb-draw-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.kb-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--base);
+}
+
+.kb-result strong {
+  color: var(--peach);
+}
+
+.kb-result-rows,
+.kb-final-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.kb-result-row,
+.kb-final-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+
+.kb-result-row.winner,
+.kb-final-row.winner {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.kb-result-name {
+  min-width: 4rem;
+  font-weight: 600;
+}
+
+.kb-result-score {
+  color: var(--text);
+}
+
+.kb-final-chips {
+  margin-left: auto;
+  color: var(--text);
+}
+
+.kb-predictions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+}
+
+.kb-prediction.correct {
+  color: var(--green);
+}
+
+.kb-prediction.wrong {
+  color: var(--red);
+}
+
+.kb-log h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.kb-log-list {
+  max-height: 12rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  font-size: 0.74rem;
+}
+
+.kb-log-line {
+  color: var(--text);
+}
+
+.kb-log-line.draw {
+  color: var(--accent-2);
+}
+
+.kb-log-line.bet {
+  color: var(--peach);
+}
+
+.kb-log-line.predict {
+  color: var(--accent);
+}
+
+.kb-log-line.reveal {
+  color: var(--green);
+}
+
+.kb-log-line.system {
+  color: var(--muted);
+  font-style: italic;
+}
