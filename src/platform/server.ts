@@ -536,6 +536,10 @@ export function createPlatform(config: Config, db = openDb(config.dbPath)): Plat
       res.status(403).json({ error: 'not in room' });
       return;
     }
+    if (spectate && room.players.some((player) => player.userId === user.id)) {
+      res.status(409).json({ error: '你已在该房间的座位上，无法同时观战；请退出座位后再观战' });
+      return;
+    }
     res.json({ room });
   });
 

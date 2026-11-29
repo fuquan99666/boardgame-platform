@@ -299,20 +299,23 @@ function renderLobby() {
     );
     item.appendChild(main);
     const inRoom = room.players.some((player) => player.userId === state.user.id);
-    const canWatch = room.status === 'starting' || room.status === 'playing';
+    const canJoin = room.status === 'waiting' && room.players.length < room.maxPlayers;
     const actions = el('div', 'row-actions');
     if (inRoom) {
       const enter = button('进入', 'fa-door-open', 'secondary');
       enter.addEventListener('click', () => void openRoom(room.id, false));
       actions.appendChild(enter);
-    } else if (canWatch) {
-      const watch = button('观战', 'fa-eye', 'secondary');
-      watch.addEventListener('click', () => void watchRoom(room.id));
-      actions.appendChild(watch);
     } else {
-      const join = button('加入', room.hasPassword ? 'fa-lock' : 'fa-right-to-bracket');
-      join.addEventListener('click', () => requestJoin(room));
-      actions.appendChild(join);
+      if (canJoin) {
+        const join = button('加入', room.hasPassword ? 'fa-lock' : 'fa-right-to-bracket');
+        join.addEventListener('click', () => requestJoin(room));
+        actions.appendChild(join);
+      }
+      if (!room.hasPassword || room.status !== 'waiting') {
+        const watch = button('观战', 'fa-eye', 'secondary');
+        watch.addEventListener('click', () => void watchRoom(room.id));
+        actions.appendChild(watch);
+      }
     }
     item.appendChild(actions);
     roomList.appendChild(item);
