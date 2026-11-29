@@ -3041,7 +3041,23 @@ button.rg-door.clickable:hover {
 }
 
 .dvc-tile.revealed {
-  opacity: 0.78;
+  opacity: 0.88;
+  border-style: dashed;
+  border-color: #9399b2;
+}
+
+.dvc-tile.revealed .dvc-revealed-tag {
+  position: absolute;
+  top: -0.45rem;
+  right: -0.3rem;
+  padding: 0 0.25rem;
+  border-radius: 6px;
+  background: #9399b2;
+  color: #11111b;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
 }
 
 .dvc-tile.selected {
