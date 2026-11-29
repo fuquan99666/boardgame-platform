@@ -820,6 +820,7 @@ export function createPlatform(config: Config, db = openDb(config.dbPath)): Plat
     });
 
   const close = async (): Promise<void> => {
+    roomService.close();
     workerHub.close();
     workers.shutdown();
     await new Promise<void>((resolve) => io.close(() => resolve()));
