@@ -480,3 +480,186 @@ test('当前玩家的可选操作与选项一致', () => {
     ['draw', 'hand'],
   );
 });
+
+test('平台集成：真实 worker 路由私密视图并执行换牌', async () => {
+  const { createPlatform } = await import('../src/platform/server.js');
+  const { openDb } = await import('../src/platform/db.js');
+  const { createUser } = await import('../src/platform/auth.js');
+  const { loadConfig } = await import('../src/platform/config.js');
+  const { io: connectIo } = await import('socket.io-client');
+
+  const db = openDb(':memory:');
+  const host = createUser(db, 'KbHost', 'kbhost1', { email: 'kbhost@test.local' }).user;
+  const guest1 = createUser(db, 'KbGuest1', 'kbguest1', { email: 'kbguest1@test.local' }).user;
+  const guest2 = createUser(db, 'KbGuest2', 'kbguest2', { email: 'kbguest2@test.local' }).user;
+  createUser(db, 'KbSpec', 'kbspec1', { email: 'kbspec@test.local' });
+
+  const config = {
+    ...loadConfig(),
+    port: 0,
+    host: '127.0.0.1',
+    dbPath: ':memory:',
+    webDir: new URL('../web', import.meta.url).pathname,
+    publicOrigin: null,
+    publicOrigins: [],
+    cookieSecure: false,
+    sessionTtlMs: 60_000,
+    gameSecret: 'kobayakawa-test-secret',
+    loginRateLimit: 100,
+    emailDebug: true,
+    smtpHost: null,
+    adminEmail: null,
+    roomWaitTimeoutMs: 60_000,
+  };
+  const platform = createPlatform(config, db);
+  const base = `http://127.0.0.1:${await platform.listen(0, '127.0.0.1')}`;
+  const sockets: any[] = [];
+  try {
+    const login = async (email: string, password: string) => {
+      const response = await fetch(`${base}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      assert.equal(response.status, 200);
+      return response.headers.getSetCookie()[0]!.split(';')[0]!;
+    };
+    const api = async (path: string, cookie: string, init: RequestInit = {}) => {
+      const response = await fetch(`${base}${path}`, {
+        ...init,
+        headers: {
+          ...(init.body ? { 'content-type': 'application/json' } : {}),
+          Cookie: cookie,
+          ...(init.headers ?? {}),
+        },
+      });
+      const body = await response.json().catch(() => ({}));
+      assert.ok(response.ok, `${path}: ${response.status} ${JSON.stringify(body)}`);
+      return body;
+    };
+    const cookies = [
+      await login('kbhost@test.local', 'kbhost1'),
+      await login('kbguest1@test.local', 'kbguest1'),
+      await login('kbguest2@test.local', 'kbguest2'),
+      await login('kbspec@test.local', 'kbspec1'),
+    ];
+    const [hostCookie, guest1Cookie, guest2Cookie, specCookie] = cookies as [
+      string,
+      string,
+      string,
+      string,
+    ];
+    const created = await api('/api/rooms', hostCookie, {
+      method: 'POST',
+      body: JSON.stringify({ gameId: 'kobayakawa' }),
+    });
+    const roomId = created.room.id as string;
+    await api(`/api/rooms/${roomId}/join`, guest1Cookie, { method: 'POST', body: '{}' });
+    await api(`/api/rooms/${roomId}/join`, guest2Cookie, { method: 'POST', body: '{}' });
+    for (const cookie of [hostCookie, guest1Cookie, guest2Cookie]) {
+      await api(`/api/rooms/${roomId}/ready`, cookie, {
+        method: 'POST',
+        body: JSON.stringify({ ready: true }),
+      });
+    }
+
+    const connect = (cookie: string) =>
+      new Promise<any>((resolve, reject) => {
+        const socket = connectIo(base, {
+          transports: ['websocket'],
+          extraHeaders: { Cookie: cookie },
+          reconnection: false,
+          timeout: 3000,
+        });
+        socket.once('connect', () => resolve(socket));
+        socket.once('connect_error', reject);
+      });
+    const hostSocket = await connect(hostCookie);
+    const guest1Socket = await connect(guest1Cookie);
+    const guest2Socket = await connect(guest2Cookie);
+    const specSocket = await connect(specCookie);
+    sockets.push(hostSocket, guest1Socket, guest2Socket, specSocket);
+    const views: any[] = [];
+    for (const [index, socket] of [
+      hostSocket,
+      guest1Socket,
+      guest2Socket,
+      specSocket,
+    ].entries()) {
+      socket.on('game.view', (payload: any) => {
+        if (payload.view?.schema === 'kobayakawa-v1') views[index] = payload;
+      });
+    }
+    await hostSocket.emit('room.subscribe', { roomId });
+    await guest1Socket.emit('room.subscribe', { roomId });
+    await guest2Socket.emit('room.subscribe', { roomId });
+    await specSocket.emit('room.subscribe', { roomId, spectate: true });
+    await api(`/api/rooms/${roomId}/start`, hostCookie, { method: 'POST', body: '{}' });
+
+    const waitFor = async (check: () => boolean, label: string) => {
+      const deadline = Date.now() + 8000;
+      while (Date.now() < deadline) {
+        if (check()) return;
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+      throw new Error(`${label} timeout`);
+    };
+    await waitFor(
+      () => views.filter(Boolean).length === 4 && Boolean(views[0]!.matchId),
+      'initial match views',
+    );
+    for (const socket of [hostSocket, guest1Socket, guest2Socket]) {
+      socket.emit('game.ready', { matchId: views[0]!.matchId });
+    }
+    await waitFor(
+      () => views.filter(Boolean).length === 4 && views.every((payload) => payload.view.status === 'playing'),
+      'playing views',
+    );
+
+    const hostView = views[0]!.view;
+    assert.equal(hostView.you.userId, host.id);
+    assert.equal(typeof hostView.players.find((player: any) => player.userId === host.id)?.hand, 'number');
+    for (const opponent of hostView.players.filter((player: any) => player.userId !== host.id)) {
+      assert.equal(opponent.hand, undefined);
+    }
+    const specView = views[3]!.view;
+    assert.equal(specView.you, null);
+    assert.equal(specView.youAreSpectator, true);
+    for (const player of specView.players) assert.equal(typeof player.hand, 'number');
+    assert.equal(specView.deckCount, 8);
+    assert.equal(specView.round, 1);
+    assert.equal(specView.players.length, 3);
+
+    const activeId = specView.turn as string;
+    const activeIndex = [host.id, guest1.id, guest2.id].indexOf(activeId);
+    assert.ok(activeIndex >= 0);
+    const activeSocket = [hostSocket, guest1Socket, guest2Socket][activeIndex]!;
+    const activeView = views[activeIndex]!.view;
+    const oldKobayakawa = activeView.kobayakawa as number;
+    const ack = await new Promise<any>((resolve) => {
+      activeSocket.emit(
+        'game.action',
+        {
+          matchId: views[activeIndex]!.matchId,
+          seq: views[activeIndex]!.seq,
+          actionId: 'koba-integration-1',
+          action: { type: 'replace' },
+        },
+        resolve,
+      );
+    });
+    assert.deepEqual(ack, { ok: true });
+    await waitFor(
+      () => views[3]!.view.kobayakawa !== oldKobayakawa,
+      'kobayakawa replacement view',
+    );
+    const after = views[3]!.view;
+    assert.equal(after.deckCount, 7);
+    assert.equal(after.discards.at(-1)?.value, oldKobayakawa);
+    assert.equal(after.discards.at(-1)?.byUserId, null);
+  } finally {
+    for (const socket of sockets) socket.close();
+    await platform.close();
+  }
+});
+
